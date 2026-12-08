@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover three unforgettable places to visit in Puerto Rico."
+    />
+    <title>Places to Visit in Puerto Rico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-brand" href="index.html">Puerto Rico Travel Guide</a>
+      <details class="page-menu">
+        <summary>Quick links</summary>
+        <div class="page-menu-links">
+          <a href="index.html">Home</a>
+          <a href="viejo-san-juan.html">Viejo San Juan</a>
+          <a href="yunque-national-forest.html">Yunque National Forest</a>
+          <a href="beaches.html">Beaches</a>
+        </div>
+      </details>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+        Dark theme
+      </button>
+    </nav>
+    <header class="site-header">
+      <h1>Places to Visit in Puerto Rico</h1>
+    </header>
+    <main class="home-main">
+      <p class="intro">
+        From colorful historic streets to tropical rainforests and sunny shores,
+        Puerto Rico has a place for every kind of adventure.
+      </p>
+      <div class="destination-list">
+        <section class="destination-card">
+          <img src="images/vsj.jpg" alt="Colorful historic buildings in Viejo San Juan" />
+          <div class="card-content">
+            <h2>Viejo San Juan</h2>
+            <p>Wander blue-cobblestone streets, admire bright colonial buildings, and explore centuries of island history.</p>
+            <a class="button" href="viejo-san-juan.html">Explore Viejo San Juan</a>
+          </div>
+        </section>
+        <section class="destination-card">
+          <img src="images/yunque.jpg" alt="Lush green scenery in El Yunque National Forest" />
+          <div class="card-content">
+            <h2>Yunque National Forest</h2>
+            <p>Discover a lush mountain rainforest filled with scenic trails, waterfalls, and remarkable tropical wildlife.</p>
+            <a class="button" href="yunque-national-forest.html">Explore El Yunque</a>
+          </div>
+        </section>
+        <section class="destination-card">
+          <img src="images/beach.jpg" alt="A sunny Puerto Rican beach" />
+          <div class="card-content">
+            <h2>Beaches</h2>
+            <p>Find your perfect stretch of coast, whether you want a relaxing swim, a sunset stroll, or ocean views.</p>
+            <a class="button" href="beaches.html">Explore the beaches</a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <p>&copy; <span data-current-year></span> Puerto Rico Travel Guide</p>
+    </footer>
+  </body>
+</html>

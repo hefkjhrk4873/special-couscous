@@ -1,0 +1,344 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --page-bg: #faf8f4;
+  --surface: #fff;
+  --text: #292421;
+  --accent: #761c24;
+  --accent-hover: #54131a;
+  --border: #e8e3dd;
+  --image-border: #b9e6f5;
+  --nav-bg: #352e2b;
+  --nav-text: #fff;
+  --nav-menu-bg: #fff;
+  --nav-menu-text: #292421;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--text);
+  background: var(--page-bg);
+  line-height: 1.6;
+}
+
+body[data-theme="dark"] {
+  --page-bg: #171513;
+  --surface: #24211f;
+  --text: #f4eee8;
+  --accent: #a83b45;
+  --accent-hover: #c2545d;
+  --border: #49413c;
+  --image-border: #42616a;
+  --nav-bg: #0f0d0c;
+  --nav-menu-bg: #24211f;
+  --nav-menu-text: #f4eee8;
+}
+
+.site-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem max(1rem, calc((100% - 1100px) / 2));
+  color: var(--nav-text);
+  background: var(--nav-bg);
+}
+
+.site-brand {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-menu {
+  position: relative;
+}
+
+.page-menu summary {
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+}
+
+.page-menu-links {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  display: grid;
+  min-width: 13rem;
+  padding: 0.4rem;
+  border-radius: 0.35rem;
+  background: var(--nav-menu-bg);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 20%);
+}
+
+.page-menu-links a {
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.2rem;
+  color: var(--nav-menu-text);
+  text-decoration: none;
+}
+
+.page-menu-links a:hover,
+.page-menu-links a:focus-visible {
+  background: var(--page-bg);
+}
+
+.theme-toggle {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid currentColor;
+  border-radius: 0.35rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-nav :focus-visible {
+  outline: 3px solid #d5a44c;
+  outline-offset: 3px;
+}
+
+.site-header {
+  padding: 2rem 1rem;
+  color: #fff;
+  text-align: center;
+  background: var(--accent);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+}
+
+.viejo-san-juan,
+.yunque-national-forest {
+  background: var(--page-bg);
+}
+
+.vsj-banner,
+.yunque-banner {
+  position: relative;
+  display: grid;
+  min-height: clamp(260px, 42vw, 480px);
+  place-items: center;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.vsj-banner::after,
+.yunque-banner::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, var(--page-bg) 100%);
+  content: "";
+}
+
+.vsj-banner img,
+.yunque-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vsj-banner h1,
+.yunque-banner h1 {
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 65%);
+}
+
+.home-main,
+.detail-main {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  text-align: center;
+  font-size: 1.15rem;
+}
+
+.destination-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.destination-card {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: 0 4px 18px rgb(41 36 33 / 10%);
+}
+
+.destination-card img,
+.detail-image {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.card-content h2,
+.detail-main h2 {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+}
+
+.card-content p {
+  margin: 0 0 1rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border-radius: 0.35rem;
+  color: #fff;
+  background: var(--accent);
+  text-decoration: none;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: var(--accent-hover);
+}
+
+.button:focus-visible {
+  outline: 3px solid #d5a44c;
+  outline-offset: 3px;
+}
+
+.detail-main {
+  max-width: 850px;
+}
+
+.vsj-section,
+.yunque-section {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.vsj-section:first-child,
+.yunque-section:first-child {
+  padding-top: 0;
+}
+
+.vsj-section h2,
+.yunque-section h2 {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+}
+
+.read-more-panel p {
+  margin: 0 0 1rem;
+}
+
+.read-more-panel:not(.is-expanded) p:first-child {
+  max-height: 4.8em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.read-more-panel:not(.is-expanded) p:not(:first-child) {
+  display: none;
+}
+
+.read-more-button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.vsj-section .read-more-button,
+.yunque-section .read-more-button {
+  margin-bottom: 0.25rem;
+}
+
+.vsj-section-image,
+.yunque-section-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  border: 3px solid var(--image-border);
+  border-radius: 0.5rem;
+}
+
+.detail-image {
+  height: auto;
+  max-height: 480px;
+  margin: 1.5rem 0;
+  border-radius: 0.75rem;
+}
+
+.site-footer {
+  padding: 1rem;
+  color: #fff;
+  text-align: center;
+  background: var(--nav-bg);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .site-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .site-brand {
+    width: 100%;
+    text-align: center;
+  }
+
+  .page-menu-links {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 760px) {
+  .destination-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .destination-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .destination-card img {
+    height: 220px;
+  }
+
+  .card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-content .button {
+    margin-top: auto;
+  }
+}
