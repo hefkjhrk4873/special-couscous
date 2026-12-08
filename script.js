@@ -21,6 +21,28 @@ if (themeToggle) {
   });
 }
 
+const animationToggle = document.querySelector("[data-animation-toggle]");
+
+if (animationToggle) {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (prefersReducedMotion) {
+    document.body.classList.add("animations-paused");
+  }
+
+  const updateAnimationToggle = (isPaused) => {
+    animationToggle.setAttribute("aria-pressed", String(!isPaused));
+    animationToggle.textContent = isPaused ? "Resume rain" : "Pause rain";
+  };
+
+  updateAnimationToggle(document.body.classList.contains("animations-paused"));
+
+  animationToggle.addEventListener("click", () => {
+    const isPaused = document.body.classList.toggle("animations-paused");
+    updateAnimationToggle(isPaused);
+  });
+}
+
 document.querySelectorAll(".read-more-button").forEach((button) => {
   button.addEventListener("click", () => {
     const panel = document.getElementById(button.getAttribute("aria-controls"));

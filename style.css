@@ -3,7 +3,7 @@
 }
 
 html {
-  font-size: 150%;
+  font-size: 100%;
 }
 
 body {
@@ -19,8 +19,8 @@ body {
   --nav-menu-bg: #fff;
   --nav-menu-text: #292421;
   margin: 0;
-  font-size: 200%;
-  font-family: "IM Fell French Canon", Georgia, serif;
+  font-size: 100%;
+  font-family: "Manrope", sans-serif;
   color: var(--text);
   background: var(--page-bg);
   line-height: 1.6;
@@ -107,16 +107,68 @@ body[data-theme="dark"] {
 }
 
 .site-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 2rem 1rem;
   color: #fff;
   text-align: center;
   background: var(--accent);
 }
 
+.site-header::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(105deg, transparent 0 17px, rgb(255 255 255 / 28%) 18px 19px, transparent 20px 36px),
+    repeating-linear-gradient(105deg, transparent 0 28px, rgb(255 255 255 / 16%) 29px 30px, transparent 31px 52px);
+  background-position: 0 0, 20px -20px;
+  background-size: 46px 72px, 70px 108px;
+  content: "";
+  opacity: 0.2;
+  pointer-events: none;
+  animation: rain-fall 900ms linear infinite;
+}
+
+@keyframes rain-fall {
+  to {
+    background-position: 0 72px, 20px 88px;
+  }
+}
+
+body.animations-paused .site-header::before {
+  animation-play-state: paused;
+}
+
 .site-header h1 {
+  position: relative;
+  z-index: 1;
   margin: 0;
-  font-size: clamp(4rem, 10vw, 6.5rem);
+  font-size: clamp(2rem, 5vw, 3.25rem);
   line-height: 1.2;
+}
+
+.animation-toggle {
+  position: relative;
+  z-index: 1;
+  margin-top: 1rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid currentColor;
+  border-radius: 0.35rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.animation-toggle:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.animation-toggle:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
 .viejo-san-juan,
@@ -156,7 +208,7 @@ body[data-theme="dark"] {
   z-index: 1;
   margin: 0;
   color: #fff;
-  font-size: clamp(5rem, 14vw, 9rem);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
   line-height: 1.2;
   text-align: center;
   text-shadow: 0 2px 12px rgb(0 0 0 / 65%);
@@ -173,7 +225,7 @@ body[data-theme="dark"] {
   max-width: 720px;
   margin: 0 auto 2rem;
   text-align: center;
-  font-size: 2.3rem;
+  font-size: 1.15rem;
 }
 
 .destination-list {
@@ -253,6 +305,7 @@ body[data-theme="dark"] {
 .beach-section + .beach-section {
   margin-top: 1.5rem;
   border-top: 2px solid var(--accent);
+}
 
 .vsj-section h2,
 .yunque-section h2,
