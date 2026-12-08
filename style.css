@@ -2,6 +2,10 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 150%;
+}
+
 body {
   --page-bg: #faf8f4;
   --surface: #fff;
@@ -9,13 +13,14 @@ body {
   --accent: #761c24;
   --accent-hover: #54131a;
   --border: #e8e3dd;
-  --image-border: #b9e6f5;
+  --image-border: #7a1018;
   --nav-bg: #352e2b;
   --nav-text: #fff;
   --nav-menu-bg: #fff;
   --nav-menu-text: #292421;
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-size: 200%;
+  font-family: "IM Fell French Canon", Georgia, serif;
   color: var(--text);
   background: var(--page-bg);
   line-height: 1.6;
@@ -28,7 +33,7 @@ body[data-theme="dark"] {
   --accent: #a83b45;
   --accent-hover: #c2545d;
   --border: #49413c;
-  --image-border: #42616a;
+  --image-border: #7a1018;
   --nav-bg: #0f0d0c;
   --nav-menu-bg: #24211f;
   --nav-menu-text: #f4eee8;
@@ -110,7 +115,7 @@ body[data-theme="dark"] {
 
 .site-header h1 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: clamp(4rem, 10vw, 6.5rem);
   line-height: 1.2;
 }
 
@@ -151,7 +156,7 @@ body[data-theme="dark"] {
   z-index: 1;
   margin: 0;
   color: #fff;
-  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-size: clamp(5rem, 14vw, 9rem);
   line-height: 1.2;
   text-align: center;
   text-shadow: 0 2px 12px rgb(0 0 0 / 65%);
@@ -168,7 +173,7 @@ body[data-theme="dark"] {
   max-width: 720px;
   margin: 0 auto 2rem;
   text-align: center;
-  font-size: 1.15rem;
+  font-size: 2.3rem;
 }
 
 .destination-list {
@@ -229,18 +234,29 @@ body[data-theme="dark"] {
 }
 
 .vsj-section,
-.yunque-section {
+.yunque-section,
+.beach-section {
   padding: 1.5rem 0;
   border-bottom: 1px solid var(--border);
 }
 
 .vsj-section:first-child,
-.yunque-section:first-child {
+.yunque-section:first-child,
+.beach-section:first-child {
   padding-top: 0;
 }
 
+.beach-section {
+  border-bottom: 0;
+}
+
+.beach-section + .beach-section {
+  margin-top: 1.5rem;
+  border-top: 2px solid var(--accent);
+
 .vsj-section h2,
-.yunque-section h2 {
+.yunque-section h2,
+.beach-section h2 {
   margin: 0 0 0.75rem;
   color: var(--accent);
 }
@@ -267,14 +283,15 @@ body[data-theme="dark"] {
 }
 
 .vsj-section .read-more-button,
-.yunque-section .read-more-button {
+.yunque-section .read-more-button,
+.beach-section .read-more-button {
   margin-bottom: 0.25rem;
 }
 
 .vsj-section-image,
 .yunque-section-image {
   display: block;
-  width: 100%;
+  width: 50%;
   height: auto;
   margin-top: 1rem;
   border: 3px solid var(--image-border);
