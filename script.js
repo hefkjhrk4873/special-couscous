@@ -32,7 +32,6 @@ if (animationToggle) {
 
   const updateAnimationToggle = (isPaused) => {
     animationToggle.setAttribute("aria-pressed", String(!isPaused));
-    animationToggle.textContent = isPaused ? "Resume rain" : "Pause rain";
   };
 
   updateAnimationToggle(document.body.classList.contains("animations-paused"));

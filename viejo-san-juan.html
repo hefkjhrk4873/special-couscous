@@ -25,6 +25,9 @@
           <a href="beaches.html">Beaches</a>
         </div>
       </details>
+      <button class="animation-toggle" type="button" data-animation-toggle aria-pressed="true">
+        Toggle Animation
+      </button>
       <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
         Dark theme
       </button>
@@ -36,6 +39,16 @@
     <main class="detail-main">
       <section class="vsj-section" aria-labelledby="kite-heading">
         <h2 id="kite-heading">Flying Kites on the Castillo Lawn</h2>
+        <div class="kite-animation" aria-hidden="true">
+          <svg viewBox="0 0 220 220" role="presentation">
+            <g class="kite-flight">
+              <path class="kite-tail" d="M110 65 C96 49 127 44 109 33" />
+              <path class="kite-tail-bow" d="M110 52 l-9 -6 9 -3 9 3z" />
+              <path class="kite-shape" d="M110 65 155 110 110 155 65 110z" />
+              <path class="kite-crossbar" d="M110 65v90M65 110h90" />
+            </g>
+          </svg>
+        </div>
         <div class="read-more-panel" id="kite-description">
           <p>
             The broad green lawn beside Castillo San Felipe del Morro opens
@@ -56,6 +69,7 @@
         <button class="button read-more-button" type="button" aria-expanded="false" aria-controls="kite-description">
           Read More
         </button>
+        <img class="vsj-section-image" src="images/castillo-vsj.jpg" alt="Castillo San Felipe del Morro in Viejo San Juan" />
       </section>
 
       <section class="vsj-section" aria-labelledby="pigeons-heading">
@@ -106,7 +120,6 @@
         <button class="button read-more-button" type="button" aria-expanded="false" aria-controls="sites-description">
           Read More
         </button>
-        <img class="vsj-section-image" src="images/church-of-san-juan-bautista-vsj.jpg" alt="Historic Church of San Juan Bautista in Viejo San Juan" />
         <img class="vsj-section-image" src="images/blue-bricks-vsj.jpg" alt="Blue cobblestones on a street in Viejo San Juan" />
       </section>
 

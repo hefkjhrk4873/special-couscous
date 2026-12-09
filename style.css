@@ -162,6 +162,10 @@ body.animations-paused .site-header::before {
   cursor: pointer;
 }
 
+.site-nav .animation-toggle {
+  margin-top: 0;
+}
+
 .animation-toggle:hover {
   background: rgb(255 255 255 / 12%);
 }
@@ -292,6 +296,70 @@ body.animations-paused .site-header::before {
   border-bottom: 1px solid var(--border);
 }
 
+.vsj-section:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  align-items: start;
+}
+
+.vsj-section:first-child h2,
+.vsj-section:first-child .read-more-panel,
+.vsj-section:first-child .read-more-button,
+.vsj-section:first-child .vsj-section-image {
+  grid-column: 1;
+}
+
+.vsj-section:first-child .read-more-button {
+  justify-self: start;
+}
+
+.kite-animation {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  width: clamp(200px, 28vw, 300px);
+  margin-top: 0.5rem;
+}
+
+.kite-animation svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.kite-flight {
+  animation: kite-hover 2.5s ease-in-out infinite alternate;
+}
+
+.kite-shape,
+.kite-tail-bow {
+  fill: #12284a;
+}
+
+.kite-crossbar,
+.kite-tail {
+  fill: none;
+  stroke: #12284a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.kite-tail-bow {
+  stroke: #12284a;
+  stroke-width: 1;
+}
+
+@keyframes kite-hover {
+  to {
+    transform: translateY(14px);
+  }
+}
+
+body.animations-paused .kite-flight {
+  animation-play-state: paused;
+}
+
 .vsj-section:first-child,
 .yunque-section:first-child,
 .beach-section:first-child {
@@ -383,6 +451,30 @@ body.animations-paused .site-header::before {
   .page-menu-links {
     left: 50%;
     transform: translateX(-50%);
+  }
+
+  .vsj-section:first-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsj-section:first-child h2,
+  .vsj-section:first-child .read-more-panel,
+  .vsj-section:first-child .read-more-button,
+  .vsj-section:first-child .vsj-section-image,
+  .kite-animation {
+    grid-column: 1;
+  }
+
+  .kite-animation {
+    grid-row: auto;
+    justify-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kite-flight {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
   }
 }
 
