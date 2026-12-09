@@ -181,7 +181,8 @@ body.animations-paused .site-header::before {
 }
 
 .vsj-banner,
-.yunque-banner {
+.yunque-banner,
+.beach-banner {
   position: relative;
   display: grid;
   min-height: clamp(260px, 42vw, 480px);
@@ -191,7 +192,8 @@ body.animations-paused .site-header::before {
 }
 
 .vsj-banner::after,
-.yunque-banner::after {
+.yunque-banner::after,
+.beach-banner::after {
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, transparent 55%, var(--page-bg) 100%);
@@ -199,7 +201,8 @@ body.animations-paused .site-header::before {
 }
 
 .vsj-banner img,
-.yunque-banner img {
+.yunque-banner img,
+.beach-banner img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -208,7 +211,8 @@ body.animations-paused .site-header::before {
 }
 
 .vsj-banner h1,
-.yunque-banner h1 {
+.yunque-banner h1,
+.beach-banner h1 {
   z-index: 1;
   margin: 0;
   color: #fff;
@@ -244,11 +248,14 @@ body.animations-paused .site-header::before {
   box-shadow: 0 4px 18px rgb(41 36 33 / 10%);
 }
 
-.destination-card img,
-.detail-image {
+.content-image {
   display: block;
   width: 100%;
-  height: 260px;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin: 1rem 0;
+  border: 3px solid var(--image-border);
+  border-radius: 0.5rem;
   object-fit: cover;
 }
 
@@ -287,6 +294,28 @@ body.animations-paused .site-header::before {
 
 .detail-main {
   max-width: 850px;
+}
+
+.page-sources {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.page-sources h2 {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.page-sources ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.page-sources a {
+  color: var(--accent);
 }
 
 .vsj-section,
@@ -409,23 +438,6 @@ body.animations-paused .kite-flight {
   margin-bottom: 0.25rem;
 }
 
-.vsj-section-image,
-.yunque-section-image {
-  display: block;
-  width: 50%;
-  height: auto;
-  margin-top: 1rem;
-  border: 3px solid var(--image-border);
-  border-radius: 0.5rem;
-}
-
-.detail-image {
-  height: auto;
-  max-height: 480px;
-  margin: 1.5rem 0;
-  border-radius: 0.75rem;
-}
-
 .site-footer {
   padding: 1rem;
   color: #fff;
@@ -487,10 +499,6 @@ body.animations-paused .kite-flight {
   .destination-card {
     display: flex;
     flex-direction: column;
-  }
-
-  .destination-card img {
-    height: 220px;
   }
 
   .card-content {
