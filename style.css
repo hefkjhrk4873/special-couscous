@@ -230,15 +230,16 @@ body.animations-paused .site-header::before {
 }
 
 .intro {
-  max-width: 720px;
-  margin: 0 auto 2rem;
+  max-width: 780px;
+  margin: 0 auto 2.5rem;
   text-align: center;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
+  line-height: 1.75;
 }
 
 .destination-list {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
 .destination-card {
@@ -260,7 +261,26 @@ body.animations-paused .site-header::before {
 }
 
 .card-content {
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.destination-card .content-image {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: 16 / 10;
+}
+
+.card-content h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.card-content p {
+  margin: 0 0 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
 .card-content h2,
@@ -554,7 +574,7 @@ body.animations-paused .kite-flight {
 
 @media (min-width: 760px) {
   .destination-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
   }
 
