@@ -470,67 +470,6 @@ body.animations-paused .kite-flight {
   margin: 0;
 }
 
-.ball-trigger {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  z-index: 1002;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 0;
-  opacity: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.ball-trigger:focus-visible {
-  border-radius: 0.5rem 0 0 0;
-  opacity: 1;
-  outline: 3px solid var(--accent);
-  outline-offset: -3px;
-  background: var(--surface);
-}
-
-.bouncy-ball-layer {
-  position: fixed;
-  z-index: 1001;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.bouncy-ball {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border: 1px solid rgb(0 0 0 / 14%);
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 90%) 0 5%, transparent 28%), var(--ball-color);
-  box-shadow: inset -7px -9px 14px rgb(0 0 0 / 20%), 0 4px 10px rgb(0 0 0 / 20%);
-  cursor: grab;
-  pointer-events: auto;
-  touch-action: none;
-  user-select: none;
-  will-change: transform;
-}
-
-.bouncy-ball.is-dragging {
-  z-index: 1;
-  cursor: grabbing;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
 @media (max-width: 520px) {
   .site-nav {
     flex-wrap: wrap;
