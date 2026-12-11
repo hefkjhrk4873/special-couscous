@@ -6,6 +6,10 @@ html {
   font-size: 100%;
 }
 
+html.text-enlarged {
+  font-size: 150%;
+}
+
 body {
   --page-bg: #faf8f4;
   --surface: #fff;
@@ -182,7 +186,8 @@ body.animations-paused .site-header::before {
 
 .vsj-banner,
 .yunque-banner,
-.beach-banner {
+.beach-banner,
+.travel-info-banner {
   position: relative;
   display: grid;
   min-height: clamp(260px, 42vw, 480px);
@@ -193,7 +198,8 @@ body.animations-paused .site-header::before {
 
 .vsj-banner::after,
 .yunque-banner::after,
-.beach-banner::after {
+.beach-banner::after,
+.travel-info-banner::after {
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom, transparent 55%, var(--page-bg) 100%);
@@ -202,7 +208,8 @@ body.animations-paused .site-header::before {
 
 .vsj-banner img,
 .yunque-banner img,
-.beach-banner img {
+.beach-banner img,
+.travel-info-banner img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -212,7 +219,8 @@ body.animations-paused .site-header::before {
 
 .vsj-banner h1,
 .yunque-banner h1,
-.beach-banner h1 {
+.beach-banner h1,
+.travel-info-banner h1 {
   z-index: 1;
   margin: 0;
   color: #fff;

@@ -21,6 +21,23 @@ if (themeToggle) {
   });
 }
 
+const textToggle = document.querySelector("[data-text-toggle]");
+
+if (textToggle) {
+  const textEnlarged = localStorage.getItem("textSize") === "large";
+
+  document.documentElement.classList.toggle("text-enlarged", textEnlarged);
+  textToggle.setAttribute("aria-pressed", String(textEnlarged));
+  textToggle.textContent = textEnlarged ? "Reduce text" : "Enlarge text";
+
+  textToggle.addEventListener("click", () => {
+    const nextTextEnlarged = document.documentElement.classList.toggle("text-enlarged");
+    localStorage.setItem("textSize", nextTextEnlarged ? "large" : "normal");
+    textToggle.setAttribute("aria-pressed", String(nextTextEnlarged));
+    textToggle.textContent = nextTextEnlarged ? "Reduce text" : "Enlarge text";
+  });
+}
+
 const animationToggle = document.querySelector("[data-animation-toggle]");
 
 if (animationToggle) {
